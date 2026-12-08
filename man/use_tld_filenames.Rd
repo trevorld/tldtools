@@ -2,15 +2,17 @@
 % Please edit documentation in R/check_filenames.R
 \name{use_tld_filenames}
 \alias{use_tld_filenames}
-\title{Rename \code{.r} files to \code{.R}}
+\title{Fix file names}
 \usage{
 use_tld_filenames()
 }
 \value{
-\code{NULL} invisibly.  As a side effect renames files and runs \code{devtools::document()}.
+\code{NULL} invisibly.  As a side effect renames files and,
+if any \code{.r} files were renamed, runs \code{devtools::document()}.
 }
 \description{
-\code{use_tld_filenames()} renames all R files ending with \code{.r} to use \code{.R} instead.
+\code{use_tld_filenames()} renames all R files ending with \code{.r} to use \code{.R} instead
+and renames a \code{{testthat}} \code{tests/run-all.R} test script to \code{tests/testthat.R}.
 }
 \examples{
 \dontrun{
