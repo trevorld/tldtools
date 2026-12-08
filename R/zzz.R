@@ -1,4 +1,4 @@
-#' @importFrom cli cli_inform
+#' @importFrom cli cli_abort cli_inform cli_warn
 #' @importFrom dplyr .data
 NULL
 
@@ -34,4 +34,22 @@ check_Rbuildignore <- function(patterns) {
 		message <- c(message, "x" = "`.Rbuildignore` does not exist")
 	}
 	message
+}
+
+# `git mv` if possible else fall back to a plain rename
+git_mv <- function(from, to) {
+	# Compare against the directory listing so that a case-only rename
+	# still works on case-insensitive filesystems
+	if (basename(to) %in% list.files(dirname(to), all.files = TRUE)) {
+		cli_warn(c(
+			"Not renaming {.file {from}} since {.file {to}} already exists",
+			"i" = "Merge or delete {.file {from}} by hand"
+		))
+		return(invisible(NULL))
+	}
+	status <- system2("git", c("mv", shQuote(from), shQuote(to)), stdout = FALSE, stderr = FALSE)
+	if (status != 0L && !file.rename(from, to)) {
+		cli_abort("Failed to rename {.file {from}} to {.file {to}}")
+	}
+	invisible(NULL)
 }

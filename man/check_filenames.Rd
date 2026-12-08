@@ -2,7 +2,7 @@
 % Please edit documentation in R/check_filenames.R
 \name{check_filenames}
 \alias{check_filenames}
-\title{Check R file extensions}
+\title{Check file names}
 \usage{
 check_filenames()
 }
@@ -10,8 +10,9 @@ check_filenames()
 \code{NULL} invisibly.  As a side effect prints a message.
 }
 \description{
-\code{check_filenames()} checks that all R files use \code{.R} extension instead of \code{.r}
-and that there is no \code{raw-data} directory (use \code{data-raw} instead).
+\code{check_filenames()} checks that all R files use \code{.R} extension instead of \code{.r},
+that there is no \code{raw-data} directory (use \code{data-raw} instead),
+and that there is no \code{tests/run-all.R} \code{{testthat}} test script (use \code{tests/testthat.R} instead).
 }
 \examples{
 \dontrun{
